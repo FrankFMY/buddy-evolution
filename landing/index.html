@@ -6,9 +6,8 @@
 <title>buddy-evolution — Companion Progression for Claude Code</title>
 <meta name="description" content="Turn your Claude Code sessions into a progression system. Earn achievements, grow stats, track streaks, and maintain a session journal.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://buddy.frankfmy.com/">
+<meta name="theme-color" content="#08080d">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -19,20 +18,20 @@
   --bg-elevated: #1e1e2a;
   --border: #2a2a3a;
   --text: #e8e6e3;
-  --text-muted: #8888a0;
-  --text-dim: #555568;
+  --text-muted: #acacc3;
+  --text-dim: #9a9ab1;
   --accent: #f5a623;
   --accent-glow: #f5a62340;
   --teal: #06b6d4;
   --teal-glow: #06b6d430;
   --common: #9ca3af;
   --uncommon: #22c55e;
-  --rare: #3b82f6;
-  --epic: #a855f7;
+  --rare: #659fff;
+  --epic: #c58aff;
   --legendary: #f5a623;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: ui-rounded, system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 html { scroll-behavior: smooth; }
@@ -41,7 +40,6 @@ body {
   background: var(--bg-deep);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
 }
 
 /* Grain texture overlay */
@@ -56,7 +54,8 @@ body::before {
 }
 
 a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
-a:hover { opacity: 0.8; }
+a:hover { opacity: 0.9; }
+p a { text-decoration: underline; text-underline-offset: .18em; }
 
 .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
@@ -75,8 +74,8 @@ a:hover { opacity: 0.8; }
   content: '';
   position: absolute;
   top: 20%;
-  right: -10%;
-  width: 500px;
+  right: 0;
+  width: min(100%, 500px);
   height: 500px;
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
   pointer-events: none;
@@ -360,6 +359,21 @@ a:hover { opacity: 0.8; }
 .fade-in:nth-child(4) { animation-delay: 0.3s; }
 .fade-in:nth-child(5) { animation-delay: 0.4s; }
 .fade-in:nth-child(6) { animation-delay: 0.5s; }
+a:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+.terminal, .hero-text, .feature-card, .ach, .ach > div { min-width: 0; }
+.terminal-body, .install-block { overflow-wrap: anywhere; white-space: pre-wrap; }
+.terminal-body { line-height: 1.65; }
+.footer-links { flex-wrap: wrap; row-gap: 12px; }
+@media (max-width: 520px) {
+  .hero { padding-top: 40px; }
+  .hero h1 { font-size: clamp(2rem, 9.3vw, 2.95rem); }
+  .install-block, .terminal-body { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in { animation: none; opacity: 1; }
+  *, *::before, *::after { transition: none !important; }
+}
 </style>
 </head>
 <body>
@@ -400,7 +414,7 @@ a:hover { opacity: 0.8; }
 <!-- FEATURES -->
 <section class="section" id="features">
   <div class="section-label">// features</div>
-  <h2 class="section-title">Everything runs locally.<br>Nothing leaves your machine.</h2>
+  <h2 class="section-title">A companion that remembers<br>your last session.</h2>
   <div class="features-grid">
     <div class="feature-card fade-in">
       <div class="icon">💬</div>
@@ -490,7 +504,7 @@ a:hover { opacity: 0.8; }
 <!-- INSTALL -->
 <section class="section" id="install">
   <div class="section-label">// install</div>
-  <h2 class="section-title">Two commands. Zero setup.</h2>
+  <h2 class="section-title">Install in Claude Code.</h2>
   <div class="install-block">
     <span class="label"># Run inside Claude Code:</span>
 <span class="t-dim">&gt;</span> <span class="t-green">/plugin marketplace add</span> FrankFMY/buddy-evolution
@@ -498,7 +512,7 @@ a:hover { opacity: 0.8; }
 
 <span class="label" style="margin-top:16px"># Restart Claude Code — your buddy appears on next session</span>
   </div>
-  <p style="color:var(--text-muted);margin-top:20px;font-size:0.9rem;">No npm install. No build step. No configuration. No data leaves your machine.</p>
+  <p style="color:var(--text-muted);margin-top:20px;font-size:0.9rem;">Progress, backups and journals are stored locally. Hooks pass companion context to your Claude Code session, where your provider and privacy settings apply.</p>
 </section>
 
 <!-- SPEC -->
@@ -525,7 +539,7 @@ a:hover { opacity: 0.8; }
       <a href="mailto:Pryanishnikovartem@gmail.com">Email</a>
       <a href="https://github.com/Hegemon78/buddy-evolution-spec">Spec</a>
     </div>
-    <p class="footer-credit">Built by <a href="https://github.com/FrankFMY">Artyom Pryanishnikov</a></p>
+    <p class="footer-credit">Built by <a href="https://github.com/FrankFMY">Artem Prianishnikov</a></p>
   </div>
 </footer>
 

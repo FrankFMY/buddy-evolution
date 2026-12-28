@@ -1,5 +1,7 @@
 # buddy-evolution
 
+[Preview the companion](https://buddy.frankfmy.com/) · [Plugin manifest](.claude-plugin/plugin.json)
+
 Companion progression system for Claude Code. Your buddy lives in Claude's personality — shaping greetings, reactions, and communication style based on your coding activity.
 
 Born from the community response to Anthropic's `/buddy` April Fools feature. The ASCII pet is gone, but the companion lives on — inside Claude itself.
